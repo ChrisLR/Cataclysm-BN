@@ -36,7 +36,7 @@
     "default": "mon_civilian_prisoner",
     "monsters": [
       { "monster": "mon_civilian_prisoner", "freq": 300, "cost_multiplier": 0 },
-      { "monster": "mon_civilian_zombiefighter", "freq": 150, "cost_multiplier": 0 },
+      { "monster": "mon_civilian_zombiefighter", "freq": 150, "cost_multiplier": 0 }
     ]
   },
   {
