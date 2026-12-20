@@ -142,7 +142,6 @@ static const trait_id trait_NARCOLEPTIC( "NARCOLEPTIC" );
 static const trait_id trait_NONADDICTIVE( "NONADDICTIVE" );
 static const trait_id trait_NOPAIN( "NOPAIN" );
 static const trait_id trait_PER_SLIME( "PER_SLIME" );
-static const trait_id trait_PROF_FERAL( "PROF_FERAL" );
 static const trait_id trait_PYROMANIA( "PYROMANIA" );
 static const trait_id trait_RADIOACTIVE1( "RADIOACTIVE1" );
 static const trait_id trait_RADIOACTIVE2( "RADIOACTIVE2" );
@@ -835,88 +834,6 @@ void Character::suffer_from_asthma( const int current_stim )
                                                 _( "You can't focus while choking!" ) );
         }
     }
-}
-
-void Character::suffer_feral_kill_withdrawl()
-{
-    ZoneScoped;
-    // If we somehow triggered this while content with our bloodshed, cancel.
-    if( has_effect( effect_feral_killed_recently ) ) {
-        return;
-    }
-    // Once every 4 hours
-    if( action_time_scale::once_every_this_tick( 4_hours ) ) {
-        // Select a random side effect:
-        switch( dice( 1, 4 ) ) {
-            default:
-            case 1:
-                // Feel ill, overcome with nausea if awake.  Additional chance of unexplained bleeding.
-                mod_healthy_mod( -50, -500 );
-                if( !in_sleep_state() ) {
-                    add_msg_if_player( m_bad, _( "You feel as if your insides are rotting away." ) );
-                    vomit();
-                    if( one_in( 3 ) ) {
-                        add_msg_if_player( m_bad, _( "Blood starts leaking from your eyes and nose." ) );
-                        add_effect( effect_bleed, 10_minutes, body_part_head );
-                        add_effect( effect_blind, rng( 1_seconds, 30_seconds ) );
-                    }
-                } else {
-                    add_msg_if_player( m_bad, _( "You feel a bit queasy in your sleep." ) );
-                    if( one_in( 3 ) ) {
-                        add_msg_if_player( m_bad, _( "You wake up bloody for some reason." ) );
-                        wake_up();
-                        add_effect( effect_bleed, 10_minutes, body_part_head );
-                        add_effect( effect_blind, rng( 1_seconds, 30_seconds ) );
-                    }
-                }
-                break;
-            case 2:
-                // Empty stamina and inflict fatigue, pain if awake.
-                mod_fatigue( rng( 5, 10 ) );
-                set_stamina( get_stamina() * 1 / ( rng( 3, 8 ) ) );
-                if( !in_sleep_state() ) {
-                    add_msg_if_player( m_bad, _( "Your head aches as a wave of exhaustion passes through you." ) );
-                    mod_pain( rng( 10, 25 ) );
-                } else {
-                    add_msg_if_player( m_bad, _( "You stir restlessly in your sleep." ) );
-                }
-                break;
-            case 3:
-                // Adrenaline rush plus side effects from panic. Chance it will wake you up anyway.
-                if( !in_sleep_state() ) {
-                    add_msg_if_player( m_bad, _( "A pang of terror stirs your fight-or-flight response!" ) );
-                    add_effect( effect_adrenaline, rng( 3_minutes, 5_minutes ) );
-                    mod_stim( rng( 5, 10 ) );
-                    add_morale( MORALE_FEELING_BAD, -5, -25, 10_minutes, 3_minutes, true );
-                } else {
-                    if( !one_in( 4 ) ) {
-                        add_msg_if_player( m_bad, _( "You jolt awake in a panic attack!" ) );
-                        wake_up();
-                        add_effect( effect_adrenaline, rng( 1_minutes, 2_minutes ) );
-                        mod_stim( rng( 5, 10 ) );
-                        add_morale( MORALE_FEELING_BAD, -5, -25, 10_minutes, 3_minutes, true );
-                    } else {
-                        add_msg_if_player( m_bad, _( "You have a vivid nightmare that almost wakes you up." ) );
-                    }
-                }
-                break;
-            case 4:
-                // The others are displeased with your lack of bloodshed, can sleep through the mental contact itself.
-                add_effect( effect_attention, rng( 3_hours, 6_hours ), bodypart_str_id::NULL_ID(), rng( 1, 4 ),
-                            false, true );
-                if( !in_sleep_state() ) {
-                    add_msg_if_player( m_bad,
-                                       _( "You feel like something is judging you from afar, leaving your head spinning." ) );
-                    add_effect( effect_shakes, 5_minutes );
-                    add_effect( effect_stunned, rng( 1_turns, 10_turns ) );
-                } else {
-                    add_msg_if_player( m_bad,
-                                       _( "You have a vivid nightmare about being deemed unworthy by a higher power." ) );
-                }
-                break;
-        }
-    }
-
 }
 
 void Character::suffer_in_sunlight()
@@ -1743,9 +1660,6 @@ void Character::suffer()
 
     if( has_trait( trait_ASTHMA ) ) {
         suffer_from_asthma( current_stim );
-    }
-    if( has_trait( trait_PROF_FERAL ) && !has_effect( effect_feral_killed_recently ) ) {
-        suffer_feral_kill_withdrawl();
     }
 
     suffer_in_sunlight();

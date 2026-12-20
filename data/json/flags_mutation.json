@@ -104,5 +104,21 @@
   {
     "id": "FEMALE_PREFERRED",
     "type": "mutation_flag"
+  },
+  {
+    "id": "HOSTILE_TO_NPCS",
+    "type": "mutation_flag"
+  },
+  {
+    "id": "WILDLIFE_HOSTILE",
+    "type": "mutation_flag"
+  },
+  {
+    "id": "UNDEAD_ALLY",
+    "type": "mutation_flag"
+  },
+  {
+    "id": "MARLOSS_REJECTION",
+    "type": "mutation_flag"
   }
 ]

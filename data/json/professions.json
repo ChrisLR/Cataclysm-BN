@@ -8429,6 +8429,24 @@
   },
   {
     "type": "profession",
+    "id": "prof_berserk_survivor",
+    "name": "Berserk Survivor",
+    "description": "Everyone went mad when it started.  Some of them died of it, some found peace among the dead, and a few came back to their senses.  You did none of that.  The pills used to help, before, and there are only a few left.",
+    "points": 0,
+    "traits": [ "PROF_BERSERK", "PAINRESIST", "PAINREC1", "MASOCHIST" ],
+    "skills": [ { "level": 3, "name": "melee" }, { "level": 3, "name": "bashing" }, { "level": 2, "name": "dodge" } ],
+    "items": {
+      "both": {
+        "items": [ "jeans", "tshirt", "socks", "sneakers", "mbag", "water_clean" ],
+        "entries": [ { "item": "adderall", "charges": 5 }, { "item": "bat", "custom-flags": [ "auto_wield" ] } ]
+      },
+      "male": [ "boxer_shorts" ],
+      "female": [ "bra", "panties" ]
+    },
+    "flags": [ "SCEN_ONLY" ]
+  },
+  {
+    "type": "profession",
     "id": "urbex",
     "name": "Urban Explorer",
     "description": "You've always admired the beauty of urban desolation, and were ready for your next trip into town when the end of the world made your hobby much more relevant.",

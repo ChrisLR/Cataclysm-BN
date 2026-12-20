@@ -1282,6 +1282,8 @@ be defined in JSON if they are to be used in NPC dialogue conditions.
   the BOOK_CANNIBAL flag into positive, skips warning you about human meat. NOTE: this only skips
   the warning, the actual morale effects of eating human flesh still require one of the relevant
   traits. Custom traits with this flag will skip the warning and suffer the morale penalty.
+- `HOSTILE_TO_NPCS` Every NPC is hostile to the player.
+- `MARLOSS_REJECTION` Marloss can trigger the Mycus rejection, as if a mutation threshold was crossed.
 - `NEED_ACTIVE_TO_MELEE` A mutation with this flag will only provide unarmed bonuses if it's been
   toggled on.
 - `NO_RADIATION` This mutation grants immunity to radiations.
@@ -1304,6 +1306,11 @@ be defined in JSON if they are to be used in NPC dialogue conditions.
   with the BOOK_CANNIBAL and MORBID flags into positive.
 - `SAPIVORE` No morale penalty from butcheing human corpses, converts negative morale of books with
   the BOOK_CANNIBAL flag into positive.
+- `UNDEAD_ALLY` Zombies and members of the zombie faction are friendly, ignore the sounds that the
+  player makes, and do not fight each other. The `feral_infighting_punishment` effect suspends this,
+  except for the truce between them.
+- `WILDLIFE_HOSTILE` Monsters with the `ANIMAL` flag attack on sight, or flee if they are very timid,
+  and cannot be tamed with food.
 - `SILENT_SPELL` Negates the negative impact of mouth encumbrance on spells with the `VERBAL` flag.
 - `SPIRITUAL` Grants bonus morale from reading books with the INSPIRATIONAL flag, converting to
   positive if negative.

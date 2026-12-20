@@ -415,6 +415,7 @@ void mutation_branch::load( const JsonObject &jo, const std::string & )
     optional( jo, was_loaded, "healthy_rate", healthy_rate, 1.0f );
     optional( jo, was_loaded, "weakness_to_water", weakness_to_water, 0 );
     optional( jo, was_loaded, "ignored_by", ignored_by );
+    optional( jo, was_loaded, "study_requirement", study_requirement );
     optional( jo, was_loaded, "can_only_eat", can_only_eat );
     optional( jo, was_loaded, "can_only_heal_with", can_only_heal_with );
     optional( jo, was_loaded, "can_heal_with", can_heal_with );
@@ -642,6 +643,9 @@ void mutation_branch::check() const
         if( !flag.is_valid() ) {
             debugmsg( "mutation %s refers to undefined mutation flag %s", id, flag );
         }
+    }
+    if( study_requirement ) {
+        study_requirement->check( id );
     }
     ::check_consistency( prereqs, id, "prereq" );
     ::check_consistency( prereqs2, id, "prereqs2" );

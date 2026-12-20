@@ -988,6 +988,15 @@
   },
   {
     "type": "effect_type",
+    "id": "medicated_focus",
+    "max_duration": "1 d",
+    "name": [ "Medicated Focus" ],
+    "desc": [ "Your medication helps you to concentrate." ],
+    "rating": "good",
+    "blood_analysis_description": "Prescription Stimulants"
+  },
+  {
+    "type": "effect_type",
     "id": "feral_killed_recently",
     "max_duration": "200 d",
     "max_intensity": 200,

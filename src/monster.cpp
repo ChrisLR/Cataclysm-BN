@@ -141,7 +141,6 @@ auto compatible_ammo_for_gun( const gun_actor &gun_attack ) -> std::vector<itype
 static const efftype_id effect_downed( "downed" );
 static const efftype_id effect_emp( "emp" );
 static const efftype_id effect_feral_infighting_punishment( "feral_infighting_punishment" );
-static const efftype_id effect_feral_killed_recently( "feral_killed_recently" );
 static const efftype_id effect_grabbed( "grabbed" );
 static const efftype_id effect_grabbing( "grabbing" );
 static const efftype_id effect_has_bag( "has_bag" );
@@ -215,7 +214,8 @@ static const trait_id trait_MYCUS_FRIEND( "MYCUS_FRIEND" );
 static const trait_id trait_PACIFIST( "PACIFIST" );
 static const trait_id trait_PHEROMONE_INSECT( "PHEROMONE_INSECT" );
 static const trait_id trait_PHEROMONE_MAMMAL( "PHEROMONE_MAMMAL" );
-static const trait_id trait_PROF_FERAL( "PROF_FERAL" );
+static const trait_flag_str_id trait_flag_UNDEAD_ALLY( "UNDEAD_ALLY" );
+static const trait_flag_str_id trait_flag_WILDLIFE_HOSTILE( "WILDLIFE_HOSTILE" );
 static const trait_id trait_TERRIFYING( "TERRIFYING" );
 
 namespace
@@ -1939,9 +1939,9 @@ Attitude monster::attitude_to( const Creature &other ) const
             // Friendly (to player) monsters are friendly to each other
             // Unfriendly monsters go by faction attitude
             return Attitude::A_FRIENDLY;
-        } else if( g->u.has_trait( trait_PROF_FERAL ) && ( faction == faction_zombie ||
-                   type->in_species( ZOMBIE ) ) && ( m->faction == faction_zombie ||
-                           m->type->in_species( ZOMBIE ) ) ) {
+        } else if( ( faction == faction_zombie || type->in_species( ZOMBIE ) ) &&
+                   ( m->faction == faction_zombie || m->type->in_species( ZOMBIE ) ) &&
+                   g->u.has_trait_flag( trait_flag_UNDEAD_ALLY ) ) {
             // Zombies ignoring a feral survivor aren't quite the same as friendly
             // Ignore actually-friendly zombies/ferals but not other friendlies like reprogramed bots
             return Attitude::A_FRIENDLY;
@@ -2096,7 +2096,8 @@ auto monster::attitude( const Character *u ) const -> monster_attitude
 
         static const string_id<monfaction> faction_zombie( "zombie" );
         if( faction == faction_zombie || type->in_species( ZOMBIE ) ) {
-            if( u->has_trait( trait_PROF_FERAL ) && !u->has_effect( effect_feral_infighting_punishment ) ) {
+            if( u->has_trait_flag( trait_flag_UNDEAD_ALLY ) &&
+                !u->has_effect( effect_feral_infighting_punishment ) ) {
                 return MATT_FRIEND;
             }
         }
@@ -2122,7 +2123,7 @@ auto monster::attitude( const Character *u ) const -> monster_attitude
         }
 
         if( has_flag( MF_ANIMAL ) ) {
-            if( u->has_trait( trait_PROF_FERAL ) ) {
+            if( u->has_trait_flag( trait_flag_WILDLIFE_HOSTILE ) ) {
                 // We want all wildlife to amp their fight-or-flight response up to eleven, so anger adjustments in general won't cut it.
                 if( effective_anger >= -10 ) {
                     return MATT_ATTACK;
@@ -3857,24 +3858,6 @@ void monster::die( Creature *nkiller )
             ch->add_morale( MORALE_KILLER_HAS_KILLED, 5, 10, 6_hours, 4_hours );
             ch->rem_morale( MORALE_KILLER_NEED_TO_KILL );
         }
-        static const string_id<monfaction> faction_zombie( "zombie" );
-        // Feral survivors are motivated to kill anything human
-        if( ch->has_trait( trait_PROF_FERAL ) && has_flag( MF_HUMAN ) ) {
-            if( !ch->has_effect( effect_feral_killed_recently ) ) {
-                ch->add_msg_if_player( m_good, _( "The voices in your head quiet down a bit." ) );
-            }
-            if( faction != faction_zombie && !type->in_species( ZOMBIE ) ) {
-                ch->add_effect( effect_feral_killed_recently, 3_days );
-            } else {
-                // Killing fellow ferals works but is less efficient, and comes with risk of punishment.
-                ch->add_effect( effect_feral_killed_recently, 6_hours );
-                if( one_in( 3 ) ) {
-                    ch->add_msg_if_player( m_bad,
-                                           _( "The rush of blood seems to drive off the smell of decay for a moment." ) );
-                    ch->add_effect( effect_feral_infighting_punishment, 6_hours );
-                }
-            }
-        }
     }
     // Drop items stored in optionals
     add_item( remove_tack_item() );
@@ -4733,7 +4716,8 @@ void monster::hear_sound( const sound_event &source, const short heard_vol, cons
 
     static const string_id<monfaction> faction_zombie( "zombie" );
     const bool feral_friend = ( faction == faction_zombie || type->in_species( ZOMBIE ) ) &&
-                              g->u.has_trait( trait_PROF_FERAL ) && !g->u.has_effect( effect_feral_infighting_punishment );
+                              g->u.has_trait_flag( trait_flag_UNDEAD_ALLY ) &&
+                              !g->u.has_effect( effect_feral_infighting_punishment );
 
     // Hackery: If player is currently a feral and you're a zombie, ignore any sounds made by the player.
     if( feral_friend && source.from_player ) {

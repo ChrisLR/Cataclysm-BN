@@ -210,7 +210,8 @@ static const trait_id trait_FLOWERS( "FLOWERS" );
 static const trait_id trait_MYCUS_FRIEND( "MYCUS_FRIEND" );
 static const trait_id trait_PHEROMONE_INSECT( "PHEROMONE_INSECT" );
 static const trait_id trait_PHEROMONE_MAMMAL( "PHEROMONE_MAMMAL" );
-static const trait_id trait_PROF_FERAL( "PROF_FERAL" );
+static const trait_flag_str_id trait_flag_UNDEAD_ALLY( "UNDEAD_ALLY" );
+static const trait_flag_str_id trait_flag_WILDLIFE_HOSTILE( "WILDLIFE_HOSTILE" );
 static const trait_id trait_TERRIFYING( "TERRIFYING" );
 static const trait_id trait_THRESH_MYCUS( "THRESH_MYCUS" );
 
@@ -496,7 +497,8 @@ void npc::assess_danger()
             has_mutation_attitude_rules ||
             has_trait( trait_ANIMALEMPATH ) || has_trait( trait_ANIMALEMPATH2 ) ||
             has_trait( trait_ANIMALDISCORD ) || has_trait( trait_ANIMALDISCORD2 ) ||
-            has_trait( trait_PROF_FERAL ) || has_trait( trait_BEE ) ||
+            has_trait_flag( trait_flag_UNDEAD_ALLY ) ||
+            has_trait_flag( trait_flag_WILDLIFE_HOSTILE ) || has_trait( trait_BEE ) ||
             has_trait( trait_FLOWERS ) || has_trait( trait_THRESH_MYCUS ) ||
             has_trait( trait_MYCUS_FRIEND ) || has_trait( trait_PHEROMONE_MAMMAL ) ||
             has_trait( trait_PHEROMONE_INSECT ) || has_trait( trait_TERRIFYING ) ||

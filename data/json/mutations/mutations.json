@@ -7226,7 +7226,36 @@
     "valid": false,
     "purifiable": false,
     "profession": true,
-    "scent_type": "sc_fetid"
+    "scent_type": "sc_fetid",
+    "flags": [ "HOSTILE_TO_NPCS", "WILDLIFE_HOSTILE", "UNDEAD_ALLY", "MARLOSS_REJECTION" ]
+  },
+  {
+    "type": "mutation",
+    "id": "PROF_BERSERK",
+    "name": { "str": "Never Came Down" },
+    "points": 0,
+    "description": "The frenzy of the first days never let go of you.  You are not one of the dead, and they will tear you apart like anyone else, but the living know better than to trust you.  Your mind and body will deteriorate if you don't keep killing, and the living quiet the voices for longer than the dead.  You learn fast in a fight, but you can only concentrate on a textbook after a kill or with the right medication.",
+    "valid": false,
+    "purifiable": false,
+    "profession": true,
+    "flags": [ "HOSTILE_TO_NPCS", "WILDLIFE_HOSTILE" ],
+    "anger_relations": [ [ "HUMAN", 100 ] ],
+    "study_requirement": {
+      "effects": [ "feral_killed_recently", "medicated_focus", "took_thorazine" ],
+      "message": "The words are all there, but your mind won't hold still long enough to take them in."
+    },
+    "mut_enchantments": [
+      {
+        "values": [
+          { "value": "SKILL_EXP_MELEE", "multiply": 0.5 },
+          { "value": "SKILL_EXP_BASHING", "multiply": 0.5 },
+          { "value": "SKILL_EXP_CUTTING", "multiply": 0.5 },
+          { "value": "SKILL_EXP_STABBING", "multiply": 0.5 },
+          { "value": "SKILL_EXP_UNARMED", "multiply": 0.5 },
+          { "value": "SKILL_EXP_DODGE", "multiply": 0.5 }
+        ]
+      }
+    ]
   },
   {
     "type": "mutation",

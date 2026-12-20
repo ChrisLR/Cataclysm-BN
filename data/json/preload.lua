@@ -30,6 +30,8 @@ gapi.add_on_every_x_hook(TimeDuration.from_turns(300), function(...)
   if mod.on_clutter_intolerant_tick then mod.on_clutter_intolerant_tick(...) end
 end)
 
+gapi.add_on_every_x_hook(TimeDuration.from_hours(4), function() mod.kill_craving.on_tick() end)
+
 for _, hook in ipairs({ "on_control_npc", "on_game_load", "on_game_started" }) do
   game.add_hook(hook, function() mod.forget_trait_tick() end)
 end
@@ -47,6 +49,9 @@ game.add_hook("on_craft_result", function(...)
 end)
 game.add_hook("on_explosion_start", function(...) return mod.nuclear_tear.on_explosion(...) end)
 game.add_hook("on_character_death", function(...) return mod.minirose.on_character_death(...) end)
+game.add_hook("on_character_death", function(...) mod.kill_craving.on_character_death(...) end)
+game.add_hook("on_mon_death", function(...) mod.kill_craving.on_mon_death(...) end)
+game.add_hook("on_game_started", function() mod.kill_craving.on_game_started() end)
 game.add_hook("on_character_try_wear", function(...) return mod.wool.on_character_try_wear(...) end)
 
 -- Mapgen

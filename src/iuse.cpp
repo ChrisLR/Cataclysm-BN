@@ -319,7 +319,8 @@ static const trait_id trait_MARLOSS_YELLOW( "MARLOSS_YELLOW" );
 static const trait_id trait_MYOPIC( "MYOPIC" );
 static const trait_id trait_NOPAIN( "NOPAIN" );
 static const trait_id trait_POISRESIST( "POISRESIST" );
-static const trait_id trait_PROF_FERAL( "PROF_FERAL" );
+static const trait_flag_str_id trait_flag_MARLOSS_REJECTION( "MARLOSS_REJECTION" );
+static const trait_flag_str_id trait_flag_WILDLIFE_HOSTILE( "WILDLIFE_HOSTILE" );
 static const trait_id trait_PSYCHOPATH( "PSYCHOPATH" );
 static const trait_id trait_PYROMANIA( "PYROMANIA" );
 static const trait_id trait_SAPROVORE( "SAPROVORE" );
@@ -1240,7 +1241,7 @@ static void marloss_common( player &p, item &it, const trait_id &current_color )
     } else if( effect == 8 ) {
         p.add_msg_if_player( m_bad, _( "You take one bite, and immediately vomit!" ) );
         p.vomit();
-    } else if( p.crossed_threshold() || p.has_trait( trait_PROF_FERAL ) ) {
+    } else if( p.crossed_threshold() || p.has_trait_flag( trait_flag_MARLOSS_REJECTION ) ) {
         // Mycus Rejection.  Goo already present fights off the fungus.
         p.add_msg_if_player( m_bad,
                              _( "You feel a familiar warmth, but suddenly it surges into an excruciating burn as you convulse, vomiting, and black out…" ) );
@@ -1500,8 +1501,8 @@ int iuse::petfood( player *p, item *it, bool, const tripoint_bub_ms & )
             return 0;
         }
 
-        // Feral survivors don't get to tame normal critters.
-        if( p->has_trait( trait_PROF_FERAL ) ) {
+        // Survivors that wildlife hates don't get to tame normal critters.
+        if( p->has_trait_flag( trait_flag_WILDLIFE_HOSTILE ) ) {
             // TODO: Allow player ferals to tame zombie animals, but make sure non-feral players
             // can't tame them, and for flavor possibly only allow taming with meat-based items.
             p->add_msg_if_player( _( "You reach for the %s, but it recoils away from you!" ),

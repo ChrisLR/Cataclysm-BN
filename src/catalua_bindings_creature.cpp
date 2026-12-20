@@ -1454,6 +1454,9 @@ void cata::detail::reg_character( sol::state &lua )
 
         SET_FX_T( wake_up, void() );
 
+        DOC( "True if the character sleeps or tries to fall asleep." );
+        SET_FX_T( in_sleep_state, bool() const );
+
         SET_FX_T( get_shout_volume, int() const );
 
         SET_FX_T( shout, void( std::string, bool ) );

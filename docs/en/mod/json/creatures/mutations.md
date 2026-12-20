@@ -109,6 +109,10 @@
 "weakness_to_water": 5, // How much damage water does to you, negative values heal you. (default: 0)
 "ignored_by": [ "ZOMBIE" ], // List of species ignoring you. (default: empty)
 "anger_relations": [ [ "MARSHMALLOW", 20 ], [ "GUMMY", 5 ], [ "CHEWGUM", 20 ] ], // List of species angered by you and by how much, can use negative value to calm.  (default: empty)
+"study_requirement": { // The player can study books that teach a skill only under one of these effects. Other books are not affected. (default: none)
+  "effects": [ "medicated_focus" ], // Mandatory. One of them is enough.
+  "message": "Your mind won't hold still." // Mandatory. Shown when the player cannot study.
+},
 "can_only_eat": [ "junk" ], // List of materiel required for food to be comestible for you. (default: empty)
 "can_only_heal_with": [ "bandage" ], // List of med you are restricted to, this includes mutagen,serum,aspirin,bandages etc... (default: empty)
 "can_heal_with": [ "caramel_ointement" ], // List of med that will work for you but not for anyone. See `CANT_HEAL_EVERYONE` flag for items. (default: empty)

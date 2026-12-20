@@ -744,6 +744,10 @@ def extract_mutation(state, item):
     if "spawn_item" in item:
         writestr(state, item.get("spawn_item").get("message"))
 
+    if "study_requirement" in item:
+        writestr(state, item.get("study_requirement").get("message"),
+                 comment=f"Why a character with {item_name_or_id} can't study")
+
 
 def extract_mutation_category(state, item):
     item_name = found = item.get("name")

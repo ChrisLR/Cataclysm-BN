@@ -46,6 +46,7 @@
 #include "martialarts.h"
 #include "messages.h"
 #include "game/mission.h"
+#include "game/study_requirement.h"
 #include "monster.h"
 #include "morale.h"
 #include "morale_types.h"
@@ -467,6 +468,12 @@ const Character *avatar::get_book_reader( const item &book,
         reasons.push_back( string_format( _( "%s %d needed to understand.  You have %d" ),
                                           skill.obj().name(), type->req, skill_level ) );
         return nullptr;
+    }
+    if( skill ) {
+        if( const auto *unmet = study_requirement::find_unmet( *this ) ) {
+            reasons.emplace_back( unmet->message.translated() );
+            return nullptr;
+        }
     }
 
     // Check for conditions that disqualify us only if no NPCs can read to us

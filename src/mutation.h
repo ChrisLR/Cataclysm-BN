@@ -14,6 +14,7 @@
 #include "catalua_type_operators.h"
 #include "creature.h"
 #include "game/damage.h"
+#include "game/study_requirement.h"
 #include "hash_utils.h"
 #include "memory_fast.h"
 #include "pldata.h"
@@ -231,6 +232,9 @@ struct mutation_branch {
 
         /**Map of angered species and there intensity*/
         std::map<species_id, int> anger_relations;
+
+        /** If set, the character can study skill books only under certain effects */
+        std::optional<study_requirement_data> study_requirement;
 
         /**List of material required for food to be be edible*/
         std::set<material_id> can_only_eat;

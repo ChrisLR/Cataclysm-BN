@@ -39,6 +39,7 @@ class player;
 static const trait_id trait_HYPEROPIC("HYPEROPIC");
 static const trait_id trait_ILLITERATE("ILLITERATE");
 static const trait_id trait_LOVES_BOOKS("LOVES_BOOKS");
+static const trait_id trait_PROF_BERSERK("PROF_BERSERK");
 static const trait_id trait_SPIRITUAL("SPIRITUAL");
 
 TEST_CASE("identifying unread books", "[reading][book][identify]") {
@@ -318,6 +319,30 @@ TEST_CASE("reasons for not being able to read", "[reading][reasons]") {
             CHECK(dummy.get_book_reader(western, reasons) == nullptr);
             expect_reasons = {"Your eyes won't focus without reading glasses."};
             CHECK(reasons == expect_reasons);
+        }
+
+        /// A mutation can limit the study of skill books to certain effects, but never other books.
+        THEN("you cannot study without the focus that your mutation requires") {
+            dummy.set_mutation(trait_PROF_BERSERK);
+            CHECK(dummy.get_book_reader(western, reasons) == &dummy);
+
+            auto manual_ptr = item::spawn("mag_throwing");
+            auto& manual = *manual_ptr;
+            dummy.i_add(std::move(manual_ptr));
+            REQUIRE(manual.type->book->skill);
+            CHECK(dummy.get_book_reader(manual, reasons) == nullptr);
+            expect_reasons = {
+                "The words are all there, but your mind won't hold still long enough to take them in."};
+            CHECK(reasons == expect_reasons);
+
+            for (const auto& effect :
+                 {"medicated_focus", "took_thorazine", "feral_killed_recently"}) {
+                CAPTURE(effect);
+                dummy.add_effect(efftype_id(effect), 1_hours);
+                CHECK(dummy.get_book_reader(manual, reasons) == &dummy);
+                dummy.remove_effect(efftype_id(effect));
+                CHECK(dummy.get_book_reader(manual, reasons) == nullptr);
+            }
         }
 
         THEN("you cannot read without enough skill to understand the book") {
